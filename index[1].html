@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriBite — Food & Nutrition Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span>🥗</span> NutriBite</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <div class="actions">
+      <button id="themeBtn" class="icon-btn" title="Toggle theme">🌙</button>
+      <button id="loginBtn" class="login-btn">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SMART FOOD • BETTER LIVING</p>
+        <h1>Eat smart.<br><span>Live better.</span></h1>
+        <p class="hero-text">Discover delicious recipes, understand nutrition, and build healthier food habits with one simple dashboard.</p>
+        <div class="hero-buttons">
+          <a href="#recipes" class="primary-btn">Explore Recipes →</a>
+          <button class="secondary-btn" id="randomBtn">Surprise Me ✨</button>
+        </div>
+        <div class="mini-stats">
+          <div><strong>120+</strong><span>Recipes</span></div>
+          <div><strong>35+</strong><span>Ingredients</span></div>
+          <div><strong>4.9★</strong><span>User rating</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="circle"></div>
+        <div class="food-plate">🥑</div>
+        <div class="floating-card card-a">🍓 <b>Fresh</b><small>Ingredients</small></div>
+        <div class="floating-card card-b">💪 <b>Healthy</b><small>Choices</small></div>
+      </div>
+    </section>
+
+    <section id="recipes" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2>Popular recipes</h2>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search recipes...">
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snack">Snack</option>
+          </select>
+        </div>
+      </div>
+      <div id="recipeGrid" class="recipe-grid"></div>
+      <p id="emptyState" class="empty hidden">No recipes found. Try another search.</p>
+    </section>
+
+    <section id="nutrition" class="nutrition-section">
+      <div class="nutrition-copy">
+        <p class="eyebrow">NUTRITION CHECK</p>
+        <h2>Build a balanced plate.</h2>
+        <p>Use the quick calculator to estimate daily calories and explore what a balanced meal can look like.</p>
+        <div class="plate-guide">
+          <div><span class="veg"></span><b>½</b> Vegetables & fruit</div>
+          <div><span class="grain"></span><b>¼</b> Whole grains</div>
+          <div><span class="protein"></span><b>¼</b> Protein</div>
+        </div>
+      </div>
+      <div class="calculator">
+        <h3>Daily calorie estimate</h3>
+        <label>Age <input id="age" type="number" min="10" max="100" value="18"></label>
+        <label>Activity
+          <select id="activity">
+            <option value="1.2">Low</option>
+            <option value="1.375">Light</option>
+            <option value="1.55" selected>Moderate</option>
+            <option value="1.725">High</option>
+          </select>
+        </label>
+        <label>Goal
+          <select id="goal">
+            <option value="0">Maintain</option>
+            <option value="-250">Gentle deficit</option>
+            <option value="250">Gentle surplus</option>
+          </select>
+        </label>
+        <button id="calcBtn" class="primary-btn full">Calculate</button>
+        <div id="calorieResult" class="result">≈ 2,000 kcal/day</div>
+        <small>This is a general educational estimate, not medical advice.</small>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">YOUR SPACE</p>
+          <h2>My dashboard</h2>
+        </div>
+        <button id="clearFavs" class="secondary-btn">Clear favorites</button>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <span class="dash-icon">❤️</span>
+          <div><strong id="favCount">0</strong><small>Favorite recipes</small></div>
+        </div>
+        <div class="dash-card">
+          <span class="dash-icon">🔥</span>
+          <div><strong>7 days</strong><small>Healthy streak</small></div>
+        </div>
+        <div class="dash-card">
+          <span class="dash-icon">💧</span>
+          <div><strong>6 / 8</strong><small>Glasses today</small></div>
+        </div>
+      </div>
+      <div class="progress-box">
+        <div><div><b>Weekly wellness goal</b><span>78%</span></div><div class="progress"><span></span></div></div>
+        <p>You're doing great. Keep your meals varied and stay hydrated.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><a class="logo" href="#"><span>🥗</span> NutriBite</a><p>Simple tools for smarter food choices.</p></div>
+    <div><b>Explore</b><a href="#recipes">Recipes</a><a href="#nutrition">Nutrition</a></div>
+    <div><b>Project</b><span>Frontend Demo</span><span>HTML • CSS • JS</span></div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModal" class="close">×</button>
+      <h2>Welcome back 👋</h2>
+      <p>Sign in to save your favorite recipes.</p>
+      <input type="email" placeholder="Email address">
+      <input type="password" placeholder="Password">
+      <button id="demoLogin" class="primary-btn full">Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
